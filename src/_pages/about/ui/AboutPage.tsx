@@ -1,3 +1,11 @@
-export const AboutPage = () => (
-  <h2 className="text">О нас</h2>
-);
+import { Company, Mission } from "@/src/widgets/about-widgets"
+
+
+export const AboutPage = () => {
+  return (
+    <>
+      <Company />
+      <Mission />
+    </>
+  )
+}

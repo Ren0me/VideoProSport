@@ -3,6 +3,7 @@ import "@app/styles/tailwind.css";
 import "@app/styles/globals.scss";
 import { montserrat } from "@shared/config/fonts";
 import { routing } from "@shared/i18n";
+import { CookieConsent } from "@features/cookie-consent";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -48,12 +49,13 @@ const LocaleLayout = async ({
       <body>
         <ThemeProvider
           attribute="data-theme"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
           <NextIntlClientProvider>
             <ModalProvider>{children}</ModalProvider>
+            <CookieConsent />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

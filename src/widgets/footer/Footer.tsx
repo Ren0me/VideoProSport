@@ -100,28 +100,6 @@ export const Footer = async ({
                 </li>
               ))}
             </ul>
-            <SpecularButton
-              size="lg"
-              radius={18}
-              tint="#26232e"
-              tintOpacity={0.4}
-              blur={20}
-              saturate={1.6}
-              textColor="#f5f5f5"
-              lineColor="#ffc9a3"
-              fillColor="#ffceab"
-              baseColor="#686868"
-              intensity={1}
-              idleIntensity={1}
-              shineSize={10}
-              shineFade={34}
-              thickness={0.5}
-              glow={1.5}
-              followMouse={true}
-              autoAnimate={true}
-              proximity={250}
-              className={styles.orderButton}
-            />
           </nav>
 
           <section

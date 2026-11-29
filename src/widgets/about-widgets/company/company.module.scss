@@ -1,0 +1,112 @@
+.company {
+    --foreground: #f5f5f5;
+    color: var(--foreground);
+    background-color: #04070f;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(4, 7, 15, 0.86) 0%,
+            rgba(4, 7, 15, 0.55) 42%,
+            rgba(4, 7, 15, 0.2) 72%,
+            rgba(4, 7, 15, 0) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(4, 7, 15, 0) 0%,
+            rgba(4, 7, 15, 0) 72%,
+            #04070f 100%
+        ),
+        url('../../../shared/assets/about-page.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.companyWrapp {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(1.5rem, 3.5vh, 2.75rem);
+    width: min(100%, 78rem);
+    margin-inline: auto;
+    padding: clamp(3rem, 8vh, 6rem) clamp(1.25rem, 4vw, 4rem);
+    display: flex;
+}
+
+.companyContent{
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(1rem, 1.5vh, 2rem);
+}
+
+.companyContent::before {
+    content: "";
+    position: absolute;
+    top: -10rem;
+    bottom: -10rem;
+    left: calc(50% - 50vw - 3rem);
+    right: 0;
+    z-index: -1;
+    border-radius: 3rem;
+    background: linear-gradient(
+        90deg,
+        rgba(4, 7, 15, 0.92) 0%,
+        rgba(4, 7, 15, 1) 55%,
+        rgba(4, 7, 15, 0.1) 100%
+    );
+    filter: blur(32px);
+    pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+    .companyContent::before {
+        right: -2rem;
+        filter: blur(24px);
+    }
+}
+
+.companyTitle{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-transform: uppercase;
+}
+
+.companyTitle::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 4rem;
+    height: 1px;
+    background: #f07f3a;
+}
+
+.companyTags > h3{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+.companyTags_2 {
+  color: #f07f3a
+}
+
+@media (max-width: 768px) {
+    .company {
+        background-image:
+            linear-gradient(
+                180deg,
+                rgba(4, 7, 15, 0.88) 0%,
+                rgba(4, 7, 15, 0.62) 42%,
+                rgba(4, 7, 15, 0.45) 72%,
+                #04070f 100%
+            ),
+            url('../../../shared/assets/about-page.png');
+        background-position: 78% center;
+    }
+}

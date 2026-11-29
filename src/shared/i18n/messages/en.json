@@ -19,6 +19,22 @@
   "ScrollUpButton": {
     "label": "Back to top"
   },
+  "Breadcrumbs": {
+    "ariaLabel": "Breadcrumbs",
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "faq": "FAQ",
+    "contacts": "Contacts",
+    "profile": "Profile"
+  },
+  "CookieConsent": {
+    "ariaLabel": "Cookie usage notification",
+    "text": "We use cookies to keep the site stable and convenient. By continuing to use the site, you agree to their use.",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
   "Footer": {
     "sections": "Sections",
     "contacts": "Contacts",

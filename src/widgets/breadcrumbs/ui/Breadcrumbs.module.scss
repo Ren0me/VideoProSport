@@ -1,0 +1,5 @@
+.wrapper {
+    width: min(100%, 78rem);
+    margin-inline: auto;
+    padding: calc(var(--header-height) + 1rem) clamp(1.25rem, 4vw, 4rem) 0;
+}

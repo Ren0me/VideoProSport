@@ -1,0 +1,136 @@
+.banner {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 900;
+    background: rgba(38, 35, 46, 0.75);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 -18px 40px -26px rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    animation: cookie-banner-in 0.35s ease both;
+}
+
+.inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    width: min(100%, 78rem);
+    margin-inline: auto;
+    padding: 1rem clamp(1.25rem, 4vw, 4rem);
+}
+
+.text {
+    max-width: 62ch;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--foreground);
+    opacity: 0.85;
+}
+
+.actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.75rem;
+}
+
+.accept,
+.decline {
+    appearance: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 0.75rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.accept {
+    border: 0;
+    background: #f07f3a;
+    color: #04070f;
+}
+
+.accept:hover {
+    background: #ff9d59;
+}
+
+.decline {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: transparent;
+    color: var(--foreground);
+}
+
+.decline:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.accept:active,
+.decline:active {
+    transform: translateY(1px);
+}
+
+.leaving {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(110%);
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease,
+        visibility 0s linear 0.3s;
+}
+
+@keyframes cookie-banner-in {
+    from {
+        transform: translateY(110%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .banner {
+        bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .actions {
+        width: 100%;
+    }
+
+    .accept,
+    .decline {
+        flex: 1 1 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner {
+        animation: none;
+    }
+
+    .leaving {
+        transition: none;
+    }
+
+    .accept,
+    .decline {
+        transition: none;
+    }
+}
